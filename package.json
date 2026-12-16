@@ -7,10 +7,10 @@
   "scripts": {
     "dev": "node scripts/dev.ts",
     "dev:web": "vite",
-    "dev:capture": "pnpm --filter @selector-snapshot-diff/capture-gateway dev",
+    "dev:capture": "aube --filter @selector-snapshot-diff/capture-gateway run dev",
     "build": "vite build",
-    "start": "pnpm --filter @selector-snapshot-diff/capture-gateway start",
-    "playwright:install": "pnpm --filter @selector-snapshot-diff/capture-worker exec playwright install chromium",
+    "start": "aube --filter @selector-snapshot-diff/capture-gateway run start",
+    "playwright:install": "aube --filter @selector-snapshot-diff/capture-worker exec playwright install chromium",
     "check": "svelte-check --tsconfig ./tsconfig.json",
     "lint": "eslint . --ext .svelte,.ts,.js",
     "format": "prettier -w ."

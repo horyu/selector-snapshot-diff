@@ -41,11 +41,11 @@ Capture 機能は UI、HTTP Gateway、Worker、キャプチャフローを分離
 ### 注意事項
 
 - タイムアウト（`timeout`）が未指定の場合は 15,000ms を使用します。正の数値を指定すると上書きできます（UI フォームからは送信されないため、API を直接呼ぶ場合のみ利用できます）。
-- 依存関係はレポジトリに含まれているため、`pnpm install` を実行してから `pnpm run playwright:install` でブラウザを取得してください。
+- 依存関係はレポジトリに含まれているため、`aube install` を実行してから `aube run playwright:install` でブラウザを取得してください。
 - `waitFor` が空の場合でも、キャプチャ処理は `selector`（未指定時は `body`）を `page.waitForSelector` してから撮影します。
 - 起動オプションはネットワーク／セキュリティ動作に影響するため、ローカル開発環境での利用に限定してください。
 - フォーム下部の「共有リンクをコピー」から URL クエリ `pw` に Base64 でシリアライズしたリンクを生成できます。リンクを開くと設定が復元され、その後 `pw` は自動的に削除されます（機微情報は入力しないでください）。
-- `pnpm run start` は Gateway が `dist/` と API を同一オリジンで配信します。開発時は Vite が Gateway へ `/api` を proxy します。
+- `aube run start` は Gateway が `dist/` と API を同一オリジンで配信します。開発時は Vite が Gateway へ `/api` を proxy します。
 
 ### カスタマイズ（Hooks）
 

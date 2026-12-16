@@ -11,10 +11,10 @@ for (const filename of ['.env', '.env.local']) {
   if (existsSync(path)) loadEnvFile(path);
 }
 
-const pnpm = process.platform === 'win32' ? 'pnpm.exe' : 'pnpm';
+const aube = process.platform === 'win32' ? 'aube.exe' : 'aube';
 const commands: ReadonlyArray<readonly [string, string[]]> = [
-  [pnpm, ['--filter', '@selector-snapshot-diff/capture-gateway', 'dev']],
-  [pnpm, ['exec', 'vite']],
+  [aube, ['--filter', '@selector-snapshot-diff/capture-gateway', 'run', 'dev']],
+  [aube, ['exec', 'vite']],
 ];
 
 const children: ChildProcess[] = commands.map(([command, args]) =>

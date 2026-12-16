@@ -215,7 +215,7 @@ const serveStatic = (req: IncomingMessage, res: ServerResponse): void => {
       : join(distPath, 'index.html');
   if (!existsSync(file)) {
     sendJson(res, 404, {
-      error: 'Build output not found. Run pnpm build first.',
+      error: 'Build output not found. Run aube run build first.',
     });
     return;
   }

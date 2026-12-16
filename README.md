@@ -28,13 +28,13 @@ Selector Snapshot Diff は Playwright を使って任意の URL と selector の
 mise install
 
 # 依存関係のインストール
-pnpm install
+aube install
 
 # （初回 Playwright 利用前に必要に応じてブラウザを取得）
-pnpm run playwright:install
+aube run playwright:install
 
 # 開発サーバーを起動（Vite UI + Capture Gateway）
-pnpm run dev
+aube run dev
 ```
 
 ブラウザで `http://localhost:5173` を開くとアプリが利用できます。
@@ -48,7 +48,7 @@ pnpm run dev
 - **クライアント**：Vite 8 + Svelte 5（Runes 有効、TypeScript / strict モード）
 - **Svelte 設定**：全コンポーネントに `<svelte:options runes />` を明示しつつ、`svelte.config.js` の `compilerOptions.runes = true` で Rune モードをプロジェクト全体に適用
 - **スタイリング**：プレーン CSS
-- **Lint / Format**：ESLint / `pnpm run format`
+- **Lint / Format**：ESLint / `aube run format`
 - **履歴保存**：`src/domain/history/history.ts` で IndexedDB を利用
 - **Capture Gateway**：軽量な HTTP Gateway が `/api/screenshot` を受け付け、リクエストごとの Worker に Playwright キャプチャを委譲します。待機中は Chromium と Playwright Worker を起動しません。
 - **共有プロトコル**：`packages/protocol/` の zod スキーマを UI と Gateway で共有しています。
@@ -113,18 +113,18 @@ pnpm run dev
 ## 開発環境
 
 ```
-pnpm install        # 依存関係をインストール
-pnpm run dev        # Vite 開発サーバーと Capture Gateway を並行起動
-pnpm run build      # 静的 UI を dist/ に生成
-pnpm run start      # Gateway が dist/ と /api/screenshot を配信
-pnpm run check      # Svelte + TypeScript チェック
-pnpm run lint       # ESLint による lint
-pnpm run format     # プレーン CSS / TS の整形（prettier 相当）
+aube install        # 依存関係をインストール
+aube run dev        # Vite 開発サーバーと Capture Gateway を並行起動
+aube run build      # 静的 UI を dist/ に生成
+aube run start      # Gateway が dist/ と /api/screenshot を配信
+aube run check      # Svelte + TypeScript チェック
+aube run lint       # ESLint による lint
+aube run format     # プレーン CSS / TS の整形（prettier 相当）
 ```
 
-- Playwright はキャプチャ要求時に Worker 内でのみ起動します。初回利用前に `pnpm run playwright:install` を実行してください。
-- `.env` と `.env.local` では `WEB_PORT`（既定: 5173）と `CAPTURE_PORT`（既定: 5174）を設定できます。`pnpm run start` は `CAPTURE_PORT` で待ち受けます。
-- ファイルログが必要な常駐起動では、シェルまたはサービスマネージャーで標準出力・標準エラーを収集します。例: `mkdir -p logs && nohup pnpm run start > logs/capture-gateway.log 2>&1 < /dev/null &`
+- Playwright はキャプチャ要求時に Worker 内でのみ起動します。初回利用前に `aube run playwright:install` を実行してください。
+- `.env` と `.env.local` では `WEB_PORT`（既定: 5173）と `CAPTURE_PORT`（既定: 5174）を設定できます。`aube run start` は `CAPTURE_PORT` で待ち受けます。
+- ファイルログが必要な常駐起動では、シェルまたはサービスマネージャーで標準出力・標準エラーを収集します。例: `mkdir -p logs && nohup aube run start > logs/capture-gateway.log 2>&1 < /dev/null &`
 
 ---
 
@@ -165,7 +165,7 @@ Playwright フォームの下部にある「共有リンクをコピー」ボタ
 
 - レスポンス：PNG バイナリ（画像全体ではなく selector に一致した要素スクリーンショット）
 - 備考：
-  - 開発時は Vite の proxy を経由し、本番相当では `pnpm run start` の Gateway が同一オリジンでエンドポイントを提供します。
+  - 開発時は Vite の proxy を経由し、本番相当では `aube run start` の Gateway が同一オリジンでエンドポイントを提供します。
   - タイムアウトは既定で 15,000ms。`timeout`（ミリ秒）を指定すると上書きできますが、UI のフォームからは送信されません（API を直接呼び出す際に指定してください）。
   - `waitFor` が空の場合でも、キャプチャ処理は `selector`（未指定時は `body`）の出現を `page.waitForSelector` で待機してから撮影します。
   - `selector` が空の場合は自動で `body` を対象。
@@ -176,8 +176,8 @@ Playwright フォームの下部にある「共有リンクをコピー」ボタ
 
 ## 制限事項
 
-- `pnpm run start` はローカル利用を前提に `CAPTURE_PORT`（未指定時は 5174）で `127.0.0.1` に待ち受けます。外部公開にはリバースプロキシや認証を含む別途の運用設計が必要です。
-- `dist/index.html` をファイルとして直接開く（`file://`）方法はサポートしていません。`pnpm run start` 経由で開いてください。
+- `aube run start` はローカル利用を前提に `CAPTURE_PORT`（未指定時は 5174）で `127.0.0.1` に待ち受けます。外部公開にはリバースプロキシや認証を含む別途の運用設計が必要です。
+- `dist/index.html` をファイルとして直接開く（`file://`）方法はサポートしていません。`aube run start` 経由で開いてください。
 
 ---
 
@@ -193,7 +193,7 @@ Playwright フォームの下部にある「共有リンクをコピー」ボタ
 
 リリース前の目視確認に利用できます。
 
-1. `pnpm run dev` → `http://localhost:5173` を開き、フォームが初期化されているか確認（既存の `localStorage` があれば読込）。
+1. `aube run dev` → `http://localhost:5173` を開き、フォームが初期化されているか確認（既存の `localStorage` があれば読込）。
 2. 既知の URL（例: https://example.com）で `body` セレクタのスクリーンショットを左右スロットに取得し、エラーが出ないことを確認。
 3. 片側をファイルアップロード（ドラッグ＆ドロップ／ファイル選択）に切り替えて差分ビューアを開き、モード切替・ズーム・パン操作が動作すること。
 4. 「履歴に保存」でエントリが追加され、プレビューのサムネイルが生成されること。履歴から左右スロットへ復元できること。
@@ -215,9 +215,9 @@ Playwright フォームの下部にある「共有リンクをコピー」ボタ
 
 ## テストと品質
 
-- `pnpm run check`：型・Svelte コンパイルチェック
-- `pnpm run lint`：ESLint による静的解析
-- `pnpm run format`：コード整形
+- `aube run check`：型・Svelte コンパイルチェック
+- `aube run lint`：ESLint による静的解析
+- `aube run format`：コード整形
 
 Pull Request／コミット前には少なくとも `check` と `lint` の実行を推奨します。
 

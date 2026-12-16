@@ -5,7 +5,6 @@ node_modules/
 dist/
 
 # Logs and diagnostics
-pnpm-debug.log*
 logs/
 
 # Environment files
