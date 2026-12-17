@@ -48,7 +48,7 @@ aube run dev
 - **クライアント**：Vite 8 + Svelte 5（Runes 有効、TypeScript / strict モード）
 - **Svelte 設定**：全コンポーネントに `<svelte:options runes />` を明示しつつ、`svelte.config.js` の `compilerOptions.runes = true` で Rune モードをプロジェクト全体に適用
 - **スタイリング**：プレーン CSS
-- **Lint / Format**：rsvelte / Prettier
+- **型チェック・Lint・Format**：rsvelte
 - **履歴保存**：`src/domain/history/history.ts` で IndexedDB を利用
 - **Capture Gateway**：軽量な HTTP Gateway が `/api/screenshot` を受け付け、リクエストごとの Worker に Playwright キャプチャを委譲します。待機中は Chromium と Playwright Worker を起動しません。
 - **共有プロトコル**：`packages/protocol/` の zod スキーマを UI と Gateway で共有しています。
@@ -119,7 +119,8 @@ aube run build      # 静的 UI を dist/ に生成
 aube run start      # Gateway が dist/ と /api/screenshot を配信
 aube run check      # Svelte + TypeScript チェック
 aube run lint       # rsvelte による lint
-aube run format     # プレーン CSS / TS の整形（prettier 相当）
+aube run format     # rsvelte でコードを整形
+aube run format:check  # ファイルを変更せずに整形状態を確認
 ```
 
 - Playwright はキャプチャ要求時に Worker 内でのみ起動します。初回利用前に `aube run playwright:install` を実行してください。
@@ -217,7 +218,8 @@ Playwright フォームの下部にある「共有リンクをコピー」ボタ
 
 - `aube run check`：`rsvelte typecheck` で Svelte と TypeScript の型を検査（TypeScript 7.1 RC を使用）
 - `aube run lint`：`rsvelte lint` による静的解析（警告もエラー扱い）
-- `aube run format`：コード整形
+- `aube run format`：`rsvelte format` でコードを整形（設定は `.oxfmtrc.json`、`aube-lock.yaml` は `.prettierignore` で除外）
+- `aube run format:check`：整形が必要なファイルがあれば失敗
 
 Pull Request／コミット前には少なくとも `check` と `lint` の実行を推奨します。
 

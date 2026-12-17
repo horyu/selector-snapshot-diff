@@ -66,14 +66,12 @@
       />
     </FormField>
     <div class="buttons">
-      <button
-        onclick={() => onFetch?.({ slot: 'left' })}
-        disabled={fetchingLeft || fetchingRight}>左に取得</button
-      >
-      <button
-        onclick={() => onFetch?.({ slot: 'right' })}
-        disabled={fetchingLeft || fetchingRight}>右に取得</button
-      >
+      <button onclick={() => onFetch?.({ slot: 'left' })} disabled={fetchingLeft || fetchingRight}>
+        左に取得
+      </button>
+      <button onclick={() => onFetch?.({ slot: 'right' })} disabled={fetchingLeft || fetchingRight}>
+        右に取得
+      </button>
       {#if fetchingLeft || fetchingRight}
         <button
           type="button"
@@ -89,34 +87,16 @@
     </FormField>
     <FormField label="Viewport（両方入力時のみ有効）">
       <div class="vp">
-        <input
-          type="number"
-          min="1"
-          step="1"
-          placeholder="width"
-          bind:value={viewportWidth}
-        />
+        <input type="number" min="1" step="1" placeholder="width" bind:value={viewportWidth} />
         <span>×</span>
-        <input
-          type="number"
-          min="1"
-          step="1"
-          placeholder="height"
-          bind:value={viewportHeight}
-        />
+        <input type="number" min="1" step="1" placeholder="height" bind:value={viewportHeight} />
       </div>
     </FormField>
     <FormField label="waitFor（selector）">
       <input type="text" placeholder="例: #loaded" bind:value={waitFor} />
     </FormField>
     <FormField label="requestTimeout(ms)">
-      <input
-        type="number"
-        min="1"
-        step="1"
-        placeholder="15000"
-        bind:value={requestTimeout}
-      />
+      <input type="number" min="1" step="1" placeholder="15000" bind:value={requestTimeout} />
     </FormField>
     <FormField label="colorScheme">
       <select bind:value={colorScheme}>
@@ -127,16 +107,13 @@
       </select>
     </FormField>
     <FormField label="Chromium 起動引数（改行区切り）" wide>
-      <textarea rows="2" placeholder={argsPlaceholder} bind:value={args}
-      ></textarea>
+      <textarea rows="2" placeholder={argsPlaceholder} bind:value={args}></textarea>
     </FormField>
     <div class="wide form-actions">
       <button type="button" class="link" onclick={() => onCopyLink?.()}>
         共有リンクをコピー
       </button>
-      <button type="button" class="link" onclick={() => onClear?.()}>
-        フォームをクリア
-      </button>
+      <button type="button" class="link" onclick={() => onClear?.()}> フォームをクリア </button>
     </div>
   </div>
 </section>

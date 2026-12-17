@@ -1,10 +1,6 @@
 import { z } from 'zod';
 
-export const SCREENSHOT_COLOR_SCHEMES = [
-  'light',
-  'dark',
-  'no-preference',
-] as const;
+export const SCREENSHOT_COLOR_SCHEMES = ['light', 'dark', 'no-preference'] as const;
 export type ColorScheme = (typeof SCREENSHOT_COLOR_SCHEMES)[number];
 export type ScreenshotPayload = {
   url: string;
@@ -17,8 +13,7 @@ export type ScreenshotPayload = {
   timeout?: number;
 };
 
-const clampViewport = (value: number): number =>
-  Math.max(1, Math.min(10000, Math.round(value)));
+const clampViewport = (value: number): number => Math.max(1, Math.min(10000, Math.round(value)));
 
 const selectorSchema = z
   .unknown()
@@ -47,10 +42,7 @@ const argsSchema = z
   .optional()
   .transform((value, ctx) => {
     if (value === undefined) return undefined;
-    if (
-      !Array.isArray(value) ||
-      value.some((item) => typeof item !== 'string')
-    ) {
+    if (!Array.isArray(value) || value.some((item) => typeof item !== 'string')) {
       ctx.addIssue({
         code: 'custom',
         message: 'args must be an array of strings',
@@ -92,10 +84,7 @@ const colorSchemeSchema = z
   .optional()
   .transform((value, ctx) => {
     if (value === undefined) return undefined;
-    if (
-      typeof value !== 'string' ||
-      !SCREENSHOT_COLOR_SCHEMES.includes(value as ColorScheme)
-    ) {
+    if (typeof value !== 'string' || !SCREENSHOT_COLOR_SCHEMES.includes(value as ColorScheme)) {
       ctx.addIssue({
         code: 'custom',
         message: 'colorScheme must be one of: light | dark | no-preference',
@@ -151,19 +140,16 @@ export const screenshotPayloadSchema = z
     ...(value.userAgent !== undefined ? { userAgent: value.userAgent } : {}),
     ...(value.viewport !== undefined ? { viewport: value.viewport } : {}),
     ...(value.waitFor !== undefined ? { waitFor: value.waitFor } : {}),
-    ...(value.colorScheme !== undefined
-      ? { colorScheme: value.colorScheme }
-      : {}),
+    ...(value.colorScheme !== undefined ? { colorScheme: value.colorScheme } : {}),
     ...(value.timeout !== undefined ? { timeout: value.timeout } : {}),
   }));
 export type ScreenshotPayloadParseResult =
-  { ok: true; value: ScreenshotPayload } | { ok: false; message: string };
+  | { ok: true; value: ScreenshotPayload }
+  | { ok: false; message: string };
 
 export const invalidPayloadMessage = 'Invalid payload';
 
-export function parseScreenshotPayload(
-  input: unknown
-): ScreenshotPayloadParseResult {
+export function parseScreenshotPayload(input: unknown): ScreenshotPayloadParseResult {
   if (typeof input !== 'object' || input === null || Array.isArray(input)) {
     return { ok: false, message: 'Body must be JSON object' };
   }

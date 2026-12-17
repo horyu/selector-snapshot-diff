@@ -26,9 +26,7 @@ export type TimedAbortHandle = {
   didTimeout: () => boolean;
 };
 
-export function createTimedAbortController(
-  timeoutValue: string
-): TimedAbortHandle {
+export function createTimedAbortController(timeoutValue: string): TimedAbortHandle {
   const controller = new AbortController();
   const ms = Number(timeoutValue);
   let timer: ReturnType<typeof setTimeout> | null = null;

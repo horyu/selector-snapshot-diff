@@ -61,13 +61,7 @@ export function alignImagesForDiff(
   const width = Math.max(0, maxX - minX);
   const height = Math.max(0, maxY - minY);
   const base = createCanvasWithImage(baseEl, width, height, -minX, -minY);
-  const overlay = createCanvasWithImage(
-    overlayEl,
-    width,
-    height,
-    dxI - minX,
-    dyI - minY
-  );
+  const overlay = createCanvasWithImage(overlayEl, width, height, dxI - minX, dyI - minY);
   return { width, height, base, overlay };
 }
 
@@ -95,10 +89,7 @@ export function createTriptychCanvas(
   aligned: AlignmentResult,
   diffCanvas: HTMLCanvasElement
 ): HTMLCanvasElement {
-  const { canvas: tripCanvas, ctx } = createCanvasContext(
-    aligned.width * 3,
-    aligned.height
-  );
+  const { canvas: tripCanvas, ctx } = createCanvasContext(aligned.width * 3, aligned.height);
   ctx.clearRect(0, 0, tripCanvas.width, tripCanvas.height);
   ctx.drawImage(aligned.base.canvas, 0, 0);
   ctx.drawImage(aligned.overlay.canvas, aligned.width, 0);

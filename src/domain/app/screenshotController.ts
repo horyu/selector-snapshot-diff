@@ -1,24 +1,13 @@
-import {
-  makeItem,
-  revokeItem,
-  type ImgSlot,
-  type SlotItem,
-} from '../slots/slots';
+import { makeItem, revokeItem, type ImgSlot, type SlotItem } from '../slots/slots';
 import {
   createTimedAbortController,
   fetchScreenshotFile,
   ScreenshotContentError,
   ScreenshotRequestError,
 } from '../playwright/screenshotClient';
-import {
-  buildScreenshotPayload,
-  createFormSnapshot,
-} from '../playwright/config';
+import { buildScreenshotPayload, createFormSnapshot } from '../playwright/config';
 import { parseScreenshotPayload } from '../playwright/screenshotSchema';
-import {
-  defaultFormState,
-  type StoredFormState,
-} from '../playwright/formState';
+import { defaultFormState, type StoredFormState } from '../playwright/formState';
 import type { SlotSource } from '../history/history';
 import {
   validateImageFile,
@@ -72,9 +61,7 @@ export type ScreenshotController = {
   destroy: () => void;
 };
 
-export function createScreenshotController(
-  deps: ScreenshotControllerDeps
-): ScreenshotController {
+export function createScreenshotController(deps: ScreenshotControllerDeps): ScreenshotController {
   const abortControllers: Record<'left' | 'right', AbortController | null> = {
     left: null,
     right: null,
@@ -85,11 +72,7 @@ export function createScreenshotController(
     deps.setLastError(null);
   };
 
-  const setSlot = (
-    slot: 'left' | 'right',
-    file: File,
-    options: SetSlotOptions
-  ) => {
+  const setSlot = (slot: 'left' | 'right', file: File, options: SetSlotOptions) => {
     const base = makeItem(file, {
       labelOverride: options.labelOverride,
       defaultName: 'screenshot.png',
@@ -138,11 +121,7 @@ export function createScreenshotController(
     deps.setRight(currentLeft);
   };
 
-  const addFile = (
-    file: File,
-    origin: FileOrigin,
-    options: { skipValidation?: boolean } = {}
-  ) => {
+  const addFile = (file: File, origin: FileOrigin, options: { skipValidation?: boolean } = {}) => {
     if (!options.skipValidation) {
       const validation = validateImageFile(file);
       if (!validation.ok) {
@@ -228,9 +207,7 @@ export function createScreenshotController(
       const validation = parseScreenshotPayload(rawPayload);
       if (!validation.ok) {
         const message =
-          validation.message === 'Missing url'
-            ? 'Please enter a URL'
-            : validation.message;
+          validation.message === 'Missing url' ? 'Please enter a URL' : validation.message;
         deps.setErrorMessage(message);
         deps.setLastError(null);
         return;
@@ -238,10 +215,7 @@ export function createScreenshotController(
       const validatedPayload = validation.value;
       const formSnapshot = createFormSnapshot(formInputs);
 
-      const file = await fetchScreenshotFile(
-        validatedPayload,
-        controller.signal
-      );
+      const file = await fetchScreenshotFile(validatedPayload, controller.signal);
       const slotLabel = deps.createSlotLabel(normalizedUrl, selector);
       setSlot(slot, file, {
         labelOverride: slotLabel,
@@ -256,9 +230,7 @@ export function createScreenshotController(
         if (didTimeout()) {
           const ms = Number(deps.getRequestTimeout());
           const duration =
-            Number.isFinite(ms) && ms > 0
-              ? ms
-              : Number(defaultFormState.requestTimeout);
+            Number.isFinite(ms) && ms > 0 ? ms : Number(defaultFormState.requestTimeout);
           deps.setErrorMessage(`Request timed out (${Math.round(duration)}ms)`);
         } else {
           deps.setErrorMessage('');

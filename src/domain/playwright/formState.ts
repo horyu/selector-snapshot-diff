@@ -26,10 +26,7 @@ export const defaultFormState: StoredFormState = {
 
 function canUseStorage(): boolean {
   try {
-    return (
-      typeof window !== 'undefined' &&
-      typeof window.localStorage !== 'undefined'
-    );
+    return typeof window !== 'undefined' && typeof window.localStorage !== 'undefined';
   } catch {
     return false;
   }

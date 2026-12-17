@@ -22,8 +22,7 @@
       previousOverflow = document.body.style.overflow;
       previousPadding = document.body.style.paddingRight;
       previousTouchAction = document.body.style.touchAction;
-      const scrollbarGap =
-        window.innerWidth - document.documentElement.clientWidth;
+      const scrollbarGap = window.innerWidth - document.documentElement.clientWidth;
       document.body.style.overflow = 'hidden';
       if (scrollbarGap > 0) {
         document.body.style.paddingRight = `${scrollbarGap}px`;

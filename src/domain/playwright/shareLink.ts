@@ -1,9 +1,7 @@
 import { defaultFormState, type StoredFormState } from './formState';
 
 const QUERY_KEY = 'pw';
-const STATE_KEYS = Object.keys(defaultFormState) as Array<
-  keyof StoredFormState
->;
+const STATE_KEYS = Object.keys(defaultFormState) as Array<keyof StoredFormState>;
 const VALID_COLOR_SCHEMES = new Set(['light', 'dark', 'no-preference']);
 
 /**
@@ -50,14 +48,11 @@ const sanitizeState = (raw: Partial<StoredFormState>): StoredFormState => {
   return next;
 };
 
-const encodeState = (state: StoredFormState): string =>
-  encodeBase64(JSON.stringify(state));
+const encodeState = (state: StoredFormState): string => encodeBase64(JSON.stringify(state));
 
 const decodeState = (encoded: string): StoredFormState | null => {
   try {
-    const parsed = JSON.parse(
-      decodeBase64(encoded)
-    ) as Partial<StoredFormState>;
+    const parsed = JSON.parse(decodeBase64(encoded)) as Partial<StoredFormState>;
     return sanitizeState(parsed);
   } catch {
     return null;

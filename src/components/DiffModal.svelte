@@ -65,14 +65,10 @@
           s.mode === 'onion'
         )
           mode = s.mode;
-        if (typeof s.contrast === 'number')
-          contrast = clamp(s.contrast, 0.5, 8);
-        if (typeof s.brightness === 'number')
-          brightness = clamp(s.brightness, 0.5, 4);
-        if (typeof s.threshold === 'number')
-          threshold = clamp(Math.round(s.threshold), 0, 255);
-        if (typeof s.reveal === 'number')
-          reveal = clamp(Math.round(s.reveal), 0, 100);
+        if (typeof s.contrast === 'number') contrast = clamp(s.contrast, 0.5, 8);
+        if (typeof s.brightness === 'number') brightness = clamp(s.brightness, 0.5, 4);
+        if (typeof s.threshold === 'number') threshold = clamp(Math.round(s.threshold), 0, 255);
+        if (typeof s.reveal === 'number') reveal = clamp(Math.round(s.reveal), 0, 100);
         if (typeof s.alpha === 'number') alpha = clamp(s.alpha, 0, 1);
         if (typeof s.pmIncludeAA === 'boolean') pmIncludeAA = s.pmIncludeAA;
         if (typeof s.pmAlpha === 'number') pmAlpha = clamp(s.pmAlpha, 0, 1);
@@ -205,8 +201,7 @@
       const previousOverflow = document.body.style.overflow;
       const previousPadding = document.body.style.paddingRight;
       const previousTouchAction = document.body.style.touchAction;
-      const scrollbarGap =
-        window.innerWidth - document.documentElement.clientWidth;
+      const scrollbarGap = window.innerWidth - document.documentElement.clientWidth;
       document.body.style.overflow = 'hidden';
       if (scrollbarGap > 0) {
         document.body.style.paddingRight = `${scrollbarGap}px`;
@@ -323,21 +318,16 @@
         >
           ⛶
         </button>
-        <button
-          type="button"
-          class="icon"
-          onclick={() => onClose?.()}
-          aria-label="閉じる"
-        >
+        <button type="button" class="icon" onclick={() => onClose?.()} aria-label="閉じる">
           ✕
         </button>
       </div>
     </header>
     <section class="modal-body">
       <div
-        class="viewer {draggingMode === 'pan'
-          ? 'grabbing'
-          : ''} {draggingMode === 'offset' ? 'moving' : ''}"
+        class="viewer {draggingMode === 'pan' ? 'grabbing' : ''} {draggingMode === 'offset'
+          ? 'moving'
+          : ''}"
         role="application"
         aria-label="差分ビューア"
         bind:this={viewerEl}
@@ -358,19 +348,11 @@
                 <img class="plain" src={leftUrl} alt="base" draggable="false" />
               </div>
               <div class="img-wrap">
-                <img
-                  class="plain"
-                  src={rightUrl}
-                  alt="overlay"
-                  draggable="false"
-                />
+                <img class="plain" src={rightUrl} alt="overlay" draggable="false" />
               </div>
             </div>
           {:else}
-            <div
-              class="diff-wrap"
-              style={`width:${wrapW}px; height:${wrapH}px;`}
-            >
+            <div class="diff-wrap" style={`width:${wrapW}px; height:${wrapH}px;`}>
               <img
                 class="base"
                 bind:this={baseEl}
@@ -406,10 +388,7 @@
                   onload={onOverLoad}
                   draggable="false"
                 />
-                <div
-                  class="swipe-handle"
-                  style="left: calc(var(--reveal))"
-                ></div>
+                <div class="swipe-handle" style="left: calc(var(--reveal))"></div>
               {/if}
             </div>
           {/if}
@@ -418,62 +397,29 @@
       <div class="controls">
         <div class="group">
           <label for="zoom">ズーム: {Math.round(zoom * 100)}%</label>
-          <input
-            id="zoom"
-            type="range"
-            min="0.25"
-            max="6"
-            step="0.05"
-            bind:value={zoom}
-          />
+          <input id="zoom" type="range" min="0.25" max="6" step="0.05" bind:value={zoom} />
         </div>
         <div class="group">
           <span class="label">表示モード</span>
           <div class="modes">
-            <label
-              ><input
-                type="radio"
-                name="mode"
-                bind:group={mode}
-                value="overlay"
-              /> オーバーレイ</label
-            >
-            <label
-              ><input
-                type="radio"
-                name="mode"
-                bind:group={mode}
-                value="side-by-side"
-              /> サイドバイサイド</label
-            >
-            <label
-              ><input
-                type="radio"
-                name="mode"
-                bind:group={mode}
-                value="swipe"
-              /> スワイプ</label
-            >
-            <label
-              ><input
-                type="radio"
-                name="mode"
-                bind:group={mode}
-                value="onion"
-              /> オニオン</label
-            >
+            <label>
+              <input type="radio" name="mode" bind:group={mode} value="overlay" /> オーバーレイ
+            </label>
+            <label>
+              <input type="radio" name="mode" bind:group={mode} value="side-by-side" />
+              サイドバイサイド
+            </label>
+            <label>
+              <input type="radio" name="mode" bind:group={mode} value="swipe" /> スワイプ
+            </label>
+            <label>
+              <input type="radio" name="mode" bind:group={mode} value="onion" /> オニオン
+            </label>
           </div>
         </div>
         <div class="group">
           <label for="contrast">コントラスト: {contrast.toFixed(1)}</label>
-          <input
-            id="contrast"
-            type="range"
-            min="0.5"
-            max="8"
-            step="0.1"
-            bind:value={contrast}
-          />
+          <input id="contrast" type="range" min="0.5" max="8" step="0.1" bind:value={contrast} />
         </div>
         <div class="group">
           <label for="brightness">明るさ: {brightness.toFixed(1)}</label>
@@ -489,61 +435,25 @@
         {#if mode === 'swipe'}
           <div class="group">
             <label for="reveal">スワイプ位置: {reveal}%</label>
-            <input
-              id="reveal"
-              type="range"
-              min="0"
-              max="100"
-              step="1"
-              bind:value={reveal}
-            />
+            <input id="reveal" type="range" min="0" max="100" step="1" bind:value={reveal} />
           </div>
         {/if}
         {#if mode === 'onion'}
           <div class="group">
-            <label for="alpha"
-              >オニオン不透明度: {Math.round(alpha * 100)}%</label
-            >
-            <input
-              id="alpha"
-              type="range"
-              min="0"
-              max="1"
-              step="0.05"
-              bind:value={alpha}
-            />
+            <label for="alpha">オニオン不透明度: {Math.round(alpha * 100)}%</label>
+            <input id="alpha" type="range" min="0" max="1" step="0.05" bind:value={alpha} />
           </div>
         {/if}
         <div class="group">
           <label for="threshold">しきい値（保存用）: {threshold}</label>
-          <input
-            id="threshold"
-            type="range"
-            min="0"
-            max="255"
-            step="1"
-            bind:value={threshold}
-          />
+          <input id="threshold" type="range" min="0" max="255" step="1" bind:value={threshold} />
         </div>
         <div class="group">
           <span class="label">Pixelmatch 設定</span>
-          <label
-            ><input type="checkbox" bind:checked={pmIncludeAA} /> アンチエイリアスを考慮</label
-          >
-          <label for="pmAlpha"
-            >マスク不透明度: {Math.round(pmAlpha * 100)}%</label
-          >
-          <input
-            id="pmAlpha"
-            type="range"
-            min="0"
-            max="1"
-            step="0.05"
-            bind:value={pmAlpha}
-          />
-          <div class="hint">
-            エッジのギザつき由来の差分を抑制／出力PNGの不透明度を調整します。
-          </div>
+          <label><input type="checkbox" bind:checked={pmIncludeAA} /> アンチエイリアスを考慮</label>
+          <label for="pmAlpha">マスク不透明度: {Math.round(pmAlpha * 100)}%</label>
+          <input id="pmAlpha" type="range" min="0" max="1" step="0.05" bind:value={pmAlpha} />
+          <div class="hint">エッジのギザつき由来の差分を抑制／出力PNGの不透明度を調整します。</div>
         </div>
 
         <div class="group button-rows">
@@ -557,17 +467,12 @@
           </div>
         </div>
         <div class="hint">
-          矢印キーで±1px（Shiftで±10px） / Shift+ドラッグで画像位置調整 /
-          Ctrl+ホイールでズーム
+          矢印キーで±1px（Shiftで±10px） / Shift+ドラッグで画像位置調整 / Ctrl+ホイールでズーム
         </div>
       </div>
     </section>
   </div>
-  <div
-    class="modal-clickout"
-    onclick={() => onClose?.()}
-    aria-hidden="true"
-  ></div>
+  <div class="modal-clickout" onclick={() => onClose?.()} aria-hidden="true"></div>
 </div>
 
 <style>

@@ -1,7 +1,4 @@
-import {
-  createCapturer,
-  SelectorNotFoundError,
-} from '@selector-snapshot-diff/capture-core';
+import { createCapturer, SelectorNotFoundError } from '@selector-snapshot-diff/capture-core';
 import type { ScreenshotPayload } from '@selector-snapshot-diff/protocol/screenshot';
 import { chromium } from 'playwright';
 

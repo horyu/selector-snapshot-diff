@@ -2,10 +2,7 @@
 
 <script lang="ts">
   import type { Callback } from './callback';
-  import type {
-    HistoryEntry,
-    PlaywrightFormState,
-  } from '../domain/history/history';
+  import type { HistoryEntry, PlaywrightFormState } from '../domain/history/history';
   import { MAX_HISTORY_ENTRIES } from '../domain/history/history';
   import {
     describeHistorySource,
@@ -54,9 +51,7 @@
 
   function handleClearAll() {
     if (saving || entries.length === 0) return;
-    if (
-      window.confirm('保存されている履歴をすべて削除します。よろしいですか？')
-    ) {
+    if (window.confirm('保存されている履歴をすべて削除します。よろしいですか？')) {
       onClearAll?.();
     }
   }
@@ -66,9 +61,7 @@
   <div class="history-head">
     <div class="history-head-info">
       <h2>履歴</h2>
-      <span class="history-count"
-        >({entries.length} / {MAX_HISTORY_ENTRIES})</span
-      >
+      <span class="history-count">({entries.length} / {MAX_HISTORY_ENTRIES})</span>
     </div>
     <button
       type="button"
@@ -114,16 +107,11 @@
           <div class="history-main">
             <header class="history-item-header">
               <div class="history-meta-row">
-                <time
-                  class="history-created"
-                  datetime={new Date(entry.createdAt).toISOString()}
-                >
+                <time class="history-created" datetime={new Date(entry.createdAt).toISOString()}>
                   {formatHistoryTimestamp(entry.createdAt)}
                 </time>
                 {#if entry.image.size}
-                  <span class="history-size"
-                    >{formatHistoryBytes(entry.image.size)}</span
-                  >
+                  <span class="history-size">{formatHistoryBytes(entry.image.size)}</span>
                 {/if}
                 <div class="history-header-right">
                   {#if sourceDescription}
@@ -133,8 +121,7 @@
                     {@const pwSourceHeader = entry.image.source}
                     <button
                       class="link"
-                      onclick={() =>
-                        onApplyPlaywrightForm?.(pwSourceHeader.form)}
+                      onclick={() => onApplyPlaywrightForm?.(pwSourceHeader.form)}
                     >
                       設定を復元
                     </button>
@@ -152,9 +139,7 @@
             <div class="history-label">
               {#if isPlaywrightHistorySource(entry.image.source)}
                 {@const pwSource = entry.image.source}
-                {@const playUrlSummary = summarizePlaywrightHistoryUrl(
-                  pwSource.payload.url
-                )}
+                {@const playUrlSummary = summarizePlaywrightHistoryUrl(pwSource.payload.url)}
                 {@const playSelector = getPlaywrightHistorySelector(pwSource)}
                 <span class="history-label-content">
                   <a

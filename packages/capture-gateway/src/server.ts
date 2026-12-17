@@ -25,10 +25,7 @@ for (const filename of ['.env', '.env.local']) {
   const path = resolve(workspaceRoot, filename);
   if (existsSync(path)) loadEnvFile(path);
 }
-const workerPath = resolve(
-  workspaceRoot,
-  'packages/capture-worker/src/worker.ts'
-);
+const workerPath = resolve(workspaceRoot, 'packages/capture-worker/src/worker.ts');
 const distPath = resolve(workspaceRoot, 'dist');
 const parsePort = (value: string | undefined, fallback: number): number => {
   const port = Number(value);
@@ -66,11 +63,7 @@ const serializeLogValue = (value: unknown): unknown => {
   return value;
 };
 
-const writeLog = (
-  level: LogLevel,
-  message: string,
-  details?: Record<string, unknown>
-): void => {
+const writeLog = (level: LogLevel, message: string, details?: Record<string, unknown>): void => {
   const seen = new WeakSet<object>();
   const serializedDetails = details
     ? ` ${JSON.stringify(details, (_key, value) => {
@@ -88,11 +81,7 @@ const writeLog = (
   consoleWriter(line);
 };
 
-const sendJson = (
-  res: ServerResponse,
-  status: number,
-  body: Record<string, unknown>
-): void => {
+const sendJson = (res: ServerResponse, status: number, body: Record<string, unknown>): void => {
   res.writeHead(status, { 'content-type': 'application/json' });
   res.end(JSON.stringify(body));
 };
@@ -189,9 +178,7 @@ const runCapture = (
           sendJson(res, timedOut ? 504 : 500, {
             ok: false,
             code: timedOut ? 'playwright_timeout' : 'capture_failed',
-            error: timedOut
-              ? 'Capture timed out'
-              : 'Capture worker exited unexpectedly',
+            error: timedOut ? 'Capture timed out' : 'Capture worker exited unexpectedly',
             ...(output ? { message: output, stack: output } : {}),
           });
         }

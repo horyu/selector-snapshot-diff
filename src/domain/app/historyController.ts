@@ -84,10 +84,7 @@ const resetHistoryPreviews = (
 };
 
 const closePreview = (
-  adapters: Pick<
-    HistoryControllerAdapters,
-    'getPreviewImage' | 'setPreviewImage'
-  >
+  adapters: Pick<HistoryControllerAdapters, 'getPreviewImage' | 'setPreviewImage'>
 ) => {
   const current = adapters.getPreviewImage();
   if (current?.cleanup) {
@@ -114,9 +111,7 @@ export type HistoryController = {
   registerSlotSetter: (setter: SlotSetter) => void;
 };
 
-export function createHistoryController(
-  adapters: HistoryControllerAdapters
-): HistoryController {
+export function createHistoryController(adapters: HistoryControllerAdapters): HistoryController {
   let historySavingCounter = { value: 0 };
   let unsubscribe: HistoryUnsubscriber | null = null;
   let slotSetter: SlotSetter | null = null;
@@ -147,9 +142,7 @@ export function createHistoryController(
       adapters.setLoaded(true);
     } catch (error) {
       adapters.setError(
-        error instanceof Error
-          ? error.message
-          : `履歴の取得に失敗しました: ${String(error)}`
+        error instanceof Error ? error.message : `履歴の取得に失敗しました: ${String(error)}`
       );
     }
   };
@@ -162,9 +155,7 @@ export function createHistoryController(
         adapters.setLoaded(true);
       } catch (error) {
         adapters.setError(
-          error instanceof Error
-            ? error.message
-            : `履歴の保存に失敗しました: ${String(error)}`
+          error instanceof Error ? error.message : `履歴の保存に失敗しました: ${String(error)}`
         );
       }
     });
@@ -179,9 +170,7 @@ export function createHistoryController(
         adapters.setLoaded(true);
       } catch (error) {
         adapters.setError(
-          error instanceof Error
-            ? error.message
-            : `履歴の削除に失敗しました: ${String(error)}`
+          error instanceof Error ? error.message : `履歴の削除に失敗しました: ${String(error)}`
         );
       }
     });
@@ -194,9 +183,7 @@ export function createHistoryController(
       await removeHistoryEntry(entry.id);
     } catch (error) {
       adapters.setError(
-        error instanceof Error
-          ? error.message
-          : `履歴の削除に失敗しました: ${String(error)}`
+        error instanceof Error ? error.message : `履歴の削除に失敗しました: ${String(error)}`
       );
     } finally {
       markEntryBusy(adapters, entry.id, false);

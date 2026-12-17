@@ -62,12 +62,7 @@ export function buildScreenshotPayload({
   if (ua.trim()) payload.userAgent = ua.trim();
   const width = Number(vw);
   const height = Number(vh);
-  if (
-    Number.isFinite(width) &&
-    Number.isFinite(height) &&
-    width > 0 &&
-    height > 0
-  ) {
+  if (Number.isFinite(width) && Number.isFinite(height) && width > 0 && height > 0) {
     payload.viewport = {
       width: Math.round(width),
       height: Math.round(height),
@@ -78,11 +73,7 @@ export function buildScreenshotPayload({
   if (Number.isFinite(timeout) && timeout > 0) {
     payload.timeout = Math.round(timeout);
   }
-  if (
-    colorScheme === 'light' ||
-    colorScheme === 'dark' ||
-    colorScheme === 'no-preference'
-  ) {
+  if (colorScheme === 'light' || colorScheme === 'dark' || colorScheme === 'no-preference') {
     payload.colorScheme = colorScheme;
   }
   return payload;

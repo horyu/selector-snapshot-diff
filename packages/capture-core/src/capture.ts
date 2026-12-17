@@ -1,11 +1,5 @@
 import type { ScreenshotPayload } from '@selector-snapshot-diff/protocol/screenshot';
-import type {
-  Browser,
-  BrowserContextOptions,
-  BrowserType,
-  LaunchOptions,
-  Page,
-} from 'playwright';
+import type { Browser, BrowserContextOptions, BrowserType, LaunchOptions, Page } from 'playwright';
 
 export const DEFAULT_TIMEOUT_MS = 15000;
 
@@ -21,16 +15,8 @@ export type CaptureProfile = {
     launchOptions: LaunchOptions,
     payload: ScreenshotPayload
   ) => Promise<void> | void;
-  navigate?: (
-    page: Page,
-    payload: ScreenshotPayload,
-    timeout: number
-  ) => Promise<void> | void;
-  beforeCapture?: (
-    page: Page,
-    payload: ScreenshotPayload,
-    timeout: number
-  ) => Promise<void> | void;
+  navigate?: (page: Page, payload: ScreenshotPayload, timeout: number) => Promise<void> | void;
+  beforeCapture?: (page: Page, payload: ScreenshotPayload, timeout: number) => Promise<void> | void;
   afterCapture?: (
     page: Page,
     payload: ScreenshotPayload,

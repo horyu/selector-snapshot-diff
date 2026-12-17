@@ -1,7 +1,7 @@
 {
   "name": "selector-snapshot-diff",
-  "private": true,
   "version": "0.0.0",
+  "private": true,
   "description": "Local web app to compare two images and highlight diffs.",
   "type": "module",
   "scripts": {
@@ -13,7 +13,12 @@
     "playwright:install": "aube --filter @selector-snapshot-diff/capture-worker exec playwright install chromium",
     "check": "rsvelte typecheck",
     "lint": "rsvelte lint --deny-warnings",
-    "format": "prettier -w ."
+    "format": "rsvelte format",
+    "format:check": "rsvelte format --check"
+  },
+  "dependencies": {
+    "@selector-snapshot-diff/protocol": "workspace:*",
+    "pixelmatch": "7.2.0"
   },
   "devDependencies": {
     "@rsvelte/cli": "0.7.6",
@@ -21,14 +26,8 @@
     "@tsconfig/svelte": "5.0.8",
     "@types/node": "24.13.3",
     "@types/pixelmatch": "5.2.6",
-    "prettier": "3.9.6",
-    "prettier-plugin-svelte": "4.1.1",
     "svelte": "5.56.7",
     "typescript": "7.1.1-rc",
     "vite": "8.1.7"
-  },
-  "dependencies": {
-    "@selector-snapshot-diff/protocol": "workspace:*",
-    "pixelmatch": "7.2.0"
   }
 }

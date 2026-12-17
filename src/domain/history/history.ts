@@ -1,8 +1,4 @@
-import {
-  readHistoryStore,
-  requestToPromise,
-  writeHistoryStore,
-} from './historyDb';
+import { readHistoryStore, requestToPromise, writeHistoryStore } from './historyDb';
 import type { ScreenshotPayload as SchemaScreenshotPayload } from '../playwright/screenshotSchema';
 
 export const MAX_HISTORY_ENTRIES = 30;
@@ -64,11 +60,7 @@ async function toStoredImage(snapshot: SlotSnapshot): Promise<StoredImage> {
   const { file, name, type, label, source } = snapshot;
   const blob =
     typeof file.slice === 'function'
-      ? file.slice(
-          0,
-          file.size,
-          file.type || type || 'application/octet-stream'
-        )
+      ? file.slice(0, file.size, file.type || type || 'application/octet-stream')
       : new Blob([await file.arrayBuffer()], { type: file.type || type });
   return {
     name,
@@ -96,9 +88,7 @@ async function loadEntries(): Promise<HistoryEntry[]> {
         cursor.continue();
       };
       cursorRequest.onerror = () => {
-        reject(
-          cursorRequest.error ?? new Error('Failed to iterate history entries')
-        );
+        reject(cursorRequest.error ?? new Error('Failed to iterate history entries'));
       };
     });
   });
@@ -111,17 +101,12 @@ async function pruneEntries(): Promise<void> {
   if (toRemove.length === 0) return;
   await writeHistoryStore(async (store) => {
     for (const entry of toRemove) {
-      await requestToPromise(
-        store.delete(entry.id),
-        `Failed to delete history entry ${entry.id}`
-      );
+      await requestToPromise(store.delete(entry.id), `Failed to delete history entry ${entry.id}`);
     }
   });
 }
 
-export async function saveHistoryEntry(
-  snapshot: SlotSnapshot
-): Promise<HistoryEntry[]> {
+export async function saveHistoryEntry(snapshot: SlotSnapshot): Promise<HistoryEntry[]> {
   const image = await toStoredImage(snapshot);
   const entry: HistoryEntry = {
     id: uuid(),

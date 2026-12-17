@@ -12,8 +12,7 @@ export function toSlotSnapshot(slot: NonNullable<ImgSlot>): SlotSnapshot {
 }
 
 export function createFileFromStored(image: StoredImage): File {
-  const name =
-    image.name && image.name.trim().length ? image.name : 'screenshot.png';
+  const name = image.name && image.name.trim().length ? image.name : 'screenshot.png';
   const type = image.type || image.blob.type || 'image/png';
   return new File([image.blob], name, { type });
 }

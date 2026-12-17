@@ -23,10 +23,7 @@ export function makeItem(
     (file.name && file.name.trim()) ||
     (options.defaultName && options.defaultName.trim()) ||
     'screenshot.png';
-  const label =
-    (options.labelOverride && options.labelOverride.trim()) ||
-    baseName ||
-    'screenshot';
+  const label = (options.labelOverride && options.labelOverride.trim()) || baseName || 'screenshot';
   return { url, name: baseName, type: file.type, file, label };
 }
 

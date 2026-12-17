@@ -27,9 +27,7 @@ function setEntries(next: HistoryEntry[]): HistoryEntry[] {
   return entries;
 }
 
-export function historyEntriesSubscribe(
-  run: HistorySubscriber
-): HistoryUnsubscriber {
+export function historyEntriesSubscribe(run: HistorySubscriber): HistoryUnsubscriber {
   run(entries);
   subscribers.add(run);
   return () => {
@@ -52,9 +50,7 @@ export async function loadHistoryEntries(): Promise<HistoryEntry[]> {
   return loadingPromise;
 }
 
-export async function addHistorySnapshot(
-  snapshot: SlotSnapshot
-): Promise<HistoryEntry[]> {
+export async function addHistorySnapshot(snapshot: SlotSnapshot): Promise<HistoryEntry[]> {
   const entries = await saveHistoryEntry(snapshot);
   return setEntries(entries);
 }

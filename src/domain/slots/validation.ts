@@ -4,13 +4,11 @@ export type ImageValidationError =
   | { code: 'unsupported_type'; fileType: string }
   | { code: 'size_exceeded'; limitBytes: number };
 
-export type ImageValidationResult =
-  { ok: true } | { ok: false; error: ImageValidationError };
+export type ImageValidationResult = { ok: true } | { ok: false; error: ImageValidationError };
 
 const ACCEPTED_TYPE_MESSAGE = '画像ファイル（png/jpeg/webp）を指定してください';
 
-const formatSizeLimit = (bytes: number): string =>
-  `${(bytes / (1024 * 1024)).toFixed(0)}MB`;
+const formatSizeLimit = (bytes: number): string => `${(bytes / (1024 * 1024)).toFixed(0)}MB`;
 
 export const ACCEPTED_IMAGE_MESSAGE = ACCEPTED_TYPE_MESSAGE;
 
@@ -30,9 +28,7 @@ export function validateImageFile(file: File): ImageValidationResult {
   return { ok: true };
 }
 
-export function formatImageValidationError(
-  error: ImageValidationError
-): string {
+export function formatImageValidationError(error: ImageValidationError): string {
   if (error.code === 'unsupported_type') {
     return `未対応の形式: ${error.fileType}`;
   }

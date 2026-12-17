@@ -8,24 +8,12 @@
   import PlaywrightForm from './components/PlaywrightForm.svelte';
   import ImageDropzone from './components/ImageDropzone.svelte';
   import { createFormController } from './domain/app/formController';
-  import {
-    createHistoryController,
-    type PreviewImage,
-  } from './domain/app/historyController';
-  import {
-    createScreenshotController,
-    type ApiError,
-  } from './domain/app/screenshotController';
-  import type {
-    HistoryEntry,
-    PlaywrightFormState,
-  } from './domain/history/history';
+  import { createHistoryController, type PreviewImage } from './domain/app/historyController';
+  import { createScreenshotController, type ApiError } from './domain/app/screenshotController';
+  import type { HistoryEntry, PlaywrightFormState } from './domain/history/history';
   import type { HistoryPreviewMap } from './domain/history/historyPreviews';
   import type { ImgSlot } from './domain/slots/slots';
-  import {
-    defaultFormState,
-    type StoredFormState,
-  } from './domain/playwright/formState';
+  import { defaultFormState, type StoredFormState } from './domain/playwright/formState';
 
   let errorMsg = $state('');
   let infoMsg = $state('');

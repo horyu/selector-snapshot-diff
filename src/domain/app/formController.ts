@@ -29,10 +29,7 @@ export type FormControllerDeps = {
 
 export type FormController = {
   persistFormAction: SnapshotPersistHandle<StoredFormState>['action'];
-  setPersistBaseline: (
-    state: StoredFormState,
-    options?: { persist?: boolean }
-  ) => void;
+  setPersistBaseline: (state: StoredFormState, options?: { persist?: boolean }) => void;
   loadInitialState: () => void;
   clearSavedState: () => Promise<void>;
   copyShareLink: () => Promise<void>;
@@ -63,9 +60,7 @@ const toStoredString = (value: unknown, fallback = ''): string => {
   return value == null ? fallback : String(value);
 };
 
-const normalizeFormState = (
-  raw: Partial<StoredFormState> | null | undefined
-): StoredFormState => ({
+const normalizeFormState = (raw: Partial<StoredFormState> | null | undefined): StoredFormState => ({
   url: toStoredString(raw?.url, defaultFormState.url),
   selector: toStoredString(raw?.selector, defaultFormState.selector),
   args: toStoredString(raw?.args, defaultFormState.args),
@@ -73,10 +68,7 @@ const normalizeFormState = (
   vw: toStoredString(raw?.vw, defaultFormState.vw),
   vh: toStoredString(raw?.vh, defaultFormState.vh),
   waitFor: toStoredString(raw?.waitFor, defaultFormState.waitFor),
-  requestTimeout: toStoredString(
-    raw?.requestTimeout,
-    defaultFormState.requestTimeout
-  ),
+  requestTimeout: toStoredString(raw?.requestTimeout, defaultFormState.requestTimeout),
   colorScheme: toStoredString(raw?.colorScheme, defaultFormState.colorScheme),
 });
 
@@ -94,10 +86,7 @@ export function createFormController(deps: FormControllerDeps): FormController {
     initial: lastPersistedState,
   });
 
-  const setPersistBaseline = (
-    state: StoredFormState,
-    options: { persist?: boolean } = {}
-  ) => {
+  const setPersistBaseline = (state: StoredFormState, options: { persist?: boolean } = {}) => {
     const normalized = normalizeFormState(state);
     lastPersistedState = cloneStoredState(normalized);
     formStatePersistence.setBaseline(lastPersistedState);
@@ -106,10 +95,7 @@ export function createFormController(deps: FormControllerDeps): FormController {
     }
   };
 
-  const applyStateAndBaseline = (
-    state: StoredFormState,
-    options?: { persist?: boolean }
-  ) => {
+  const applyStateAndBaseline = (state: StoredFormState, options?: { persist?: boolean }) => {
     const normalized = normalizeFormState(state);
     deps.assignFormState(normalized);
     setPersistBaseline(normalized, options);

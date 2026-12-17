@@ -21,9 +21,7 @@
     children?: Snippet;
   } = $props();
 
-  const rootClass = $derived(
-    ['form-field', className].filter(Boolean).join(' ')
-  );
+  const rootClass = $derived(['form-field', className].filter(Boolean).join(' '));
 </script>
 
 <label class={rootClass} class:wide for={forId ?? undefined}>

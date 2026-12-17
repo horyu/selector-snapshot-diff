@@ -3,10 +3,7 @@ const DB_VERSION = 1;
 const STORE_NAME = 'entries';
 
 export type HistoryStoreMode = 'readonly' | 'readwrite';
-export type HistoryStoreCallback<T> = (
-  store: IDBObjectStore,
-  tx: IDBTransaction
-) => Promise<T> | T;
+export type HistoryStoreCallback<T> = (store: IDBObjectStore, tx: IDBTransaction) => Promise<T> | T;
 
 let dbPromise: Promise<IDBDatabase> | null = null;
 
@@ -30,10 +27,8 @@ export function requestToPromise<T>(
 function transactionDone(tx: IDBTransaction): Promise<void> {
   return new Promise((resolve, reject) => {
     tx.oncomplete = () => resolve();
-    tx.onerror = () =>
-      reject(tx.error ?? new Error('IndexedDB transaction failed'));
-    tx.onabort = () =>
-      reject(tx.error ?? new Error('IndexedDB transaction aborted'));
+    tx.onerror = () => reject(tx.error ?? new Error('IndexedDB transaction failed'));
+    tx.onabort = () => reject(tx.error ?? new Error('IndexedDB transaction aborted'));
   });
 }
 
@@ -54,9 +49,7 @@ export async function openHistoryDb(): Promise<IDBDatabase> {
         resolve(db);
       };
       request.onerror = () => {
-        reject(
-          request.error ?? new Error('Failed to open history database request')
-        );
+        reject(request.error ?? new Error('Failed to open history database request'));
       };
     });
   }
@@ -91,14 +84,10 @@ export async function withHistoryStore<T>(
   }
 }
 
-export function readHistoryStore<T>(
-  handler: HistoryStoreCallback<T>
-): Promise<T> {
+export function readHistoryStore<T>(handler: HistoryStoreCallback<T>): Promise<T> {
   return withHistoryStore('readonly', handler);
 }
 
-export function writeHistoryStore<T>(
-  handler: HistoryStoreCallback<T>
-): Promise<T> {
+export function writeHistoryStore<T>(handler: HistoryStoreCallback<T>): Promise<T> {
   return withHistoryStore('readwrite', handler);
 }

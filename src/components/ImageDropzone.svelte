@@ -69,10 +69,7 @@
     input?.click();
   }
 
-  function handleFileSelection(
-    input: HTMLInputElement | null,
-    slot: 'left' | 'right'
-  ) {
+  function handleFileSelection(input: HTMLInputElement | null, slot: 'left' | 'right') {
     const list = input?.files;
     if (!list || list.length === 0) return;
     const files = Array.from(list);
@@ -91,8 +88,8 @@
   ondragleave={handleDragLeave}
 >
   <p>
-    ここに画像をドラッグ＆ドロップ / クリックでファイルを選択 /
-    クリップボードから貼り付け (png/jpeg/webp)
+    ここに画像をドラッグ＆ドロップ / クリックでファイルを選択 / クリップボードから貼り付け
+    (png/jpeg/webp)
   </p>
   <div class="slots">
     <div
@@ -175,12 +172,8 @@
   />
 
   <div class="controls">
-    <button onclick={() => onReset?.()} disabled={!left && !right}>
-      リセット
-    </button>
-    <button onclick={() => onSwap?.()} disabled={!left && !right}>
-      左右入れ替え
-    </button>
+    <button onclick={() => onReset?.()} disabled={!left && !right}> リセット </button>
+    <button onclick={() => onSwap?.()} disabled={!left && !right}> 左右入れ替え </button>
     {#if ready}
       <button onclick={() => onOpenDiff?.()}>差分を開く</button>
     {/if}
