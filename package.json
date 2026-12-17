@@ -24,7 +24,7 @@
     "@rsvelte/cli": "0.7.6",
     "@sveltejs/vite-plugin-svelte": "7.2.0",
     "@tsconfig/svelte": "5.0.8",
-    "@types/node": "24.13.3",
+    "@types/node": "26.6.12",
     "@types/pixelmatch": "5.2.6",
     "svelte": "5.56.7",
     "tsrs": "7.1.0-rc.5",
