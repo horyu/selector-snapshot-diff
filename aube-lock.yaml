@@ -17,7 +17,7 @@ importers:
     devDependencies:
       '@rsvelte/cli':
         specifier: 0.7.6
-        version: 0.7.6
+        version: 0.7.6(tsrs@7.1.0-rc.5)
       '@sveltejs/vite-plugin-svelte':
         specifier: 7.2.0
         version: 7.2.0(svelte@5.56.7)(vite@8.1.7(@types/node@24.13.3))
@@ -33,9 +33,9 @@ importers:
       svelte:
         specifier: 5.56.7
         version: 5.56.7
-      typescript:
-        specifier: 7.1.1-rc
-        version: 7.1.1-rc
+      tsrs:
+        specifier: 7.1.0-rc.5
+        version: 7.1.0-rc.5
       vite:
         specifier: 8.1.7
         version: 8.1.7(@types/node@24.13.3)
@@ -257,6 +257,58 @@ packages:
   '@tsconfig/svelte@5.0.8':
     resolution: {integrity: sha512-UkNnw1/oFEfecR8ypyHIQuWYdkPvHiwcQ78sh+ymIiYoF+uc5H1UBetbjyqT+vgGJ3qQN6nhucJviX6HesWtKQ==}
 
+  '@tsrs/darwin-arm64@7.1.0-rc.5':
+    resolution: {integrity: sha512-aQ3DaVQvjWqUvCOdnGQyn5bQyu5PqWWHp5jQUEpyy6u1CtZE5omlc9a9V+1HKTdA6B/mAyAKsMMFAT3LOvdWOA==}
+    engines: {node: '>=16.20.0'}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@tsrs/darwin-x64@7.1.0-rc.5':
+    resolution: {integrity: sha512-ovs5JXIgkdLVsFMcUfENjwNWMGvSpDwhRtgxflfNh/0S7AhSzpz/TrAP0n5iHBWE8Vxku4bUG7dTISdC46bbrA==}
+    engines: {node: '>=16.20.0'}
+    cpu: [x64]
+    os: [darwin]
+
+  '@tsrs/linux-arm64-gnu@7.1.0-rc.5':
+    resolution: {integrity: sha512-NUwJuK+tzQJMTZdjn+70F0YN54Fzf1n06w3hZUOvVBQFVNeMX9qStZ/m9tRuhXzPvlyfks4nH/d5LbFcNaNlPw==}
+    engines: {node: '>=16.20.0'}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  '@tsrs/linux-arm64-musl@7.1.0-rc.5':
+    resolution: {integrity: sha512-4j7dMK2+y2wHBZ8uWSpK3I1EZKJ6oUcOgg1lCYTTSv7kgoOyFeD9ZA88JRu+Jplr27D9PvUbvNwFTWDZXJvmiA==}
+    engines: {node: '>=16.20.0'}
+    cpu: [arm64]
+    os: [linux]
+    libc: [musl]
+
+  '@tsrs/linux-x64-gnu@7.1.0-rc.5':
+    resolution: {integrity: sha512-3CCnVIg9t/1cZen3dHOrFQ1XI643Rs2e63I54o1Eiw3lfiuSKlovCr5UhdZTBJoXNnCABIX7iJePr2LOqYx2nA==}
+    engines: {node: '>=16.20.0'}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
+  '@tsrs/linux-x64-musl@7.1.0-rc.5':
+    resolution: {integrity: sha512-RnbnCuO5l+/lXbqGpmcEyDYfEd91PQ/jPg3XwE1KCHTFCHBgAXe1rzaXuxmfTh4eLQcKbAuWSHhoi0IncI4fFA==}
+    engines: {node: '>=16.20.0'}
+    cpu: [x64]
+    os: [linux]
+    libc: [musl]
+
+  '@tsrs/win32-arm64@7.1.0-rc.5':
+    resolution: {integrity: sha512-AarprvHG3wldRBsYp4X4Y6CYDmj16lMoumZyDcA1WxSdk2y3GbbDntyAuGazmiJdo1hBw8sgwOOqG+4BsZobJg==}
+    engines: {node: '>=16.20.0'}
+    cpu: [arm64]
+    os: [win32]
+
+  '@tsrs/win32-x64@7.1.0-rc.5':
+    resolution: {integrity: sha512-IM86k72cyhEzFz4SrNS2CvAeh+Psn2DulOOUW9OCKgzjv4hXfXDGTRZO6XoWnrgOPyp192Bhouc+LAR7HCzD3w==}
+    engines: {node: '>=16.20.0'}
+    cpu: [x64]
+    os: [win32]
+
   '@tybys/wasm-util@0.10.3':
     resolution: {integrity: sha512-F3fo1MYrRJYL3zER0OUOmkutjr1Vp23m7OsSgp7nq4SP6OqX6C/56XFIPAl5bt3zaBRjmW7SGz3u/6LwFpYcOg==}
 
@@ -271,132 +323,6 @@ packages:
 
   '@types/trusted-types@2.0.7':
     resolution: {integrity: sha512-ScaPdn1dQczgbl0QFTeTOmVHFULt394XJgOQNoyVhZ6r2vLnMLJfBPd53SB52T/3G36VI1/g2MZaX0cwDuXsfw==}
-
-  '@typescript/typescript-aix-ppc64@7.1.1-rc':
-    resolution: {integrity: sha512-A4w6SXmeiCvQ634pXF0uOkSy71F+sox5D/gLaZSkvVi7bhaV8DF+lygrYx4VqFZCnK1mlK2VPUJsLAjix3MhIA==}
-    engines: {node: '>=16.20.0'}
-    cpu: [ppc64]
-    os: [aix]
-
-  '@typescript/typescript-android-arm64@7.1.1-rc':
-    resolution: {integrity: sha512-4ApWgFCkpkxVg5LSJqR0DUvstN71Cx2nkdkREougUsycuURmfmDvgQD5zcEzBHAJKAHWuP1hhDak6Sz6ga7rVQ==}
-    engines: {node: '>=16.20.0'}
-    cpu: [arm64]
-    os: [android]
-
-  '@typescript/typescript-darwin-arm64@7.1.1-rc':
-    resolution: {integrity: sha512-tDIUuPQ93gwgsbuihcx9P+at7hERjA2GzD6UTDcWr866htKfXPlsNP1ZFk5gupy7VqV2NOgRU9ySLkYUoV12Zw==}
-    engines: {node: '>=16.20.0'}
-    cpu: [arm64]
-    os: [darwin]
-
-  '@typescript/typescript-darwin-x64@7.1.1-rc':
-    resolution: {integrity: sha512-AvI90uGM3PU/N/dRiMxx4ptQB22p0/GNFzKRhGqj1hKB4bSFghaFbiWbYYQwD/PW7iWsenrAiivAu0/TWpgYcA==}
-    engines: {node: '>=16.20.0'}
-    cpu: [x64]
-    os: [darwin]
-
-  '@typescript/typescript-freebsd-arm64@7.1.1-rc':
-    resolution: {integrity: sha512-jMSdYpmNcSZXowveJgfbwvW2b9QTfi3Ceb4M2Yej9KKc2iJSK2Wrn/5juBA7xmYXFSEaWtxazXV2Pw+BCwjbYQ==}
-    engines: {node: '>=16.20.0'}
-    cpu: [arm64]
-    os: [freebsd]
-
-  '@typescript/typescript-freebsd-x64@7.1.1-rc':
-    resolution: {integrity: sha512-SfIXX+6hwJ63gU7Vv27lwNKOsshaXd4+pcv7UQzC4ztdDnYwKZI7P4NziiJ/ltibJ0fohL01ElhieggC0mYvLg==}
-    engines: {node: '>=16.20.0'}
-    cpu: [x64]
-    os: [freebsd]
-
-  '@typescript/typescript-linux-arm64@7.1.1-rc':
-    resolution: {integrity: sha512-ErmrZiVDmcGamESqbZlT5LzazOY7BGrgb11pwFOdB03fkb8bAAsodxSqvGhzHvVy1J2egPU1ioGLSFgIwm3TBQ==}
-    engines: {node: '>=16.20.0'}
-    cpu: [arm64]
-    os: [linux]
-
-  '@typescript/typescript-linux-arm@7.1.1-rc':
-    resolution: {integrity: sha512-dz1xJhzb1PW1JDxUh8FTfZx866dimt+hmgVS/3MuWhDEjGN/6SwbW7LGXaMzh6fYbwmzetoFtMqb4Szi/KvUfw==}
-    engines: {node: '>=16.20.0'}
-    cpu: [arm]
-    os: [linux]
-
-  '@typescript/typescript-linux-loong64@7.1.1-rc':
-    resolution: {integrity: sha512-HG6dsMWtAKJGuGE7paSIHaPr86ZgVxqvmsphpXhaSlayjmfYykZajUOxc1WTGLN2aVqOtgFu6+gOqszlYj0pyg==}
-    engines: {node: '>=16.20.0'}
-    cpu: [loong64]
-    os: [linux]
-
-  '@typescript/typescript-linux-mips64el@7.1.1-rc':
-    resolution: {integrity: sha512-+p0bdIkkO5ZbMOf6miW5qMYf4+TnFqubl3g0NGcW0mzqe4S9uh0MeeeWo6pFVD3wnHr9YSGsuHUaJ+CBDoMdYQ==}
-    engines: {node: '>=16.20.0'}
-    cpu: [mips64el]
-    os: [linux]
-
-  '@typescript/typescript-linux-ppc64@7.1.1-rc':
-    resolution: {integrity: sha512-QX6q4gS0+rUkLecprR6IgifQJWfqlD1ykEEoPFDVxxR+EwyWeg3zAujSAYXpZvqdqcVVkFYkwELpQCHfPZvEug==}
-    engines: {node: '>=16.20.0'}
-    cpu: [ppc64]
-    os: [linux]
-
-  '@typescript/typescript-linux-riscv64@7.1.1-rc':
-    resolution: {integrity: sha512-PEFoeMgDQNQJ3h8H8b87VGoPv7d4Ui24nZlkSkhNkiofrmm/Cych1w+EFHU75fIuEpB17pfnwT5PnNRX+halZA==}
-    engines: {node: '>=16.20.0'}
-    cpu: [riscv64]
-    os: [linux]
-
-  '@typescript/typescript-linux-s390x@7.1.1-rc':
-    resolution: {integrity: sha512-lPgkut29s/0qf4pMgEMhmMZUtDd/tEgLGTaj9UT7LN+/OmEXuyOmFhcvdPRETvMGE9eN6Ta0pIrqg+V4Jreq6w==}
-    engines: {node: '>=16.20.0'}
-    cpu: [s390x]
-    os: [linux]
-
-  '@typescript/typescript-linux-x64@7.1.1-rc':
-    resolution: {integrity: sha512-LNBMfa46T4ENnklipKrmutbPK+oUaU0f9zf35z+9xNy3eT9OGUyNP0ggDk2pEvBXxn/JkH3GsxPL0BPHarhuXg==}
-    engines: {node: '>=16.20.0'}
-    cpu: [x64]
-    os: [linux]
-
-  '@typescript/typescript-netbsd-arm64@7.1.1-rc':
-    resolution: {integrity: sha512-gtOtQe0F5ZmKrGK8fM0SIl+LB/Au2ERlRK5iUOH8dUW2+TvkMpJvy+7Jc3r0sPNc9v6ESL6TUQsEorGVFD3lIA==}
-    engines: {node: '>=16.20.0'}
-    cpu: [arm64]
-    os: [netbsd]
-
-  '@typescript/typescript-netbsd-x64@7.1.1-rc':
-    resolution: {integrity: sha512-6Y0jfH6JBr4aPajy2tj+XaEUmpAFICa5yiFIgWOXKaGI75LzOAtr2Zi3XsMYHT7hfQ1SHP3SxmBxQN6lCxtoQw==}
-    engines: {node: '>=16.20.0'}
-    cpu: [x64]
-    os: [netbsd]
-
-  '@typescript/typescript-openbsd-arm64@7.1.1-rc':
-    resolution: {integrity: sha512-BL5QTLuMuFbfcQAOfICnceIre/LM9w0eHzUVWifgfvAYucBoXHxD/lmHXl0Qw45JlDR6sacafiwwRTBVOGsHuw==}
-    engines: {node: '>=16.20.0'}
-    cpu: [arm64]
-    os: [openbsd]
-
-  '@typescript/typescript-openbsd-x64@7.1.1-rc':
-    resolution: {integrity: sha512-OruZLHTYZZ5hZMnVvt5YtI1CXybAMBgLjLKhBXm/xZIiF+84BvTvgg+ev5Qzb9ZDTJFqR6xx2PXeBycZixTgqg==}
-    engines: {node: '>=16.20.0'}
-    cpu: [x64]
-    os: [openbsd]
-
-  '@typescript/typescript-sunos-x64@7.1.1-rc':
-    resolution: {integrity: sha512-75crwI/S0hLmu3IXKosIm05tlWfKtkekE5O96b/fiRzATg5o7pFGJtbR2U28vAaBFcKk61M5JVs+e77iNI55ig==}
-    engines: {node: '>=16.20.0'}
-    cpu: [x64]
-    os: [sunos]
-
-  '@typescript/typescript-win32-arm64@7.1.1-rc':
-    resolution: {integrity: sha512-5eXVf7hOBk2irt5TEXkGP5FZ4utPgyNo8MVXNroByNp2DyzQbs5YvgONR6N5rvIrgovtsV8iXm6be3kKPlfdmg==}
-    engines: {node: '>=16.20.0'}
-    cpu: [arm64]
-    os: [win32]
-
-  '@typescript/typescript-win32-x64@7.1.1-rc':
-    resolution: {integrity: sha512-iahyJSETEqURiPK5066Y3oruzTRMvnwvr0mFB/AiJoaPJ1SE2lop2dtHWxUzJ1JaAdmow0fdSV1AzDWFxfKPCw==}
-    engines: {node: '>=16.20.0'}
-    cpu: [x64]
-    os: [win32]
 
   acorn@8.17.0:
     resolution: {integrity: sha512-xRQbDb9BnwDafYNn6Vwl839DYVjqXYb1XVGtWAZ1kcDc6iwAL4hg3B1dZlRiuENFeO2H53gFG3in621AdERVAg==}
@@ -597,8 +523,8 @@ packages:
   tslib@2.8.1:
     resolution: {integrity: sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w==}
 
-  typescript@7.1.1-rc:
-    resolution: {integrity: sha512-8GBeyPI2xalJAR8T1dyYUyU026yDCUXBxPzApVh4lihpeeNZ2Co5IXx3Wzx8PTwzscvKs/w6akFPJHOXAqjVjA==}
+  tsrs@7.1.0-rc.5:
+    resolution: {integrity: sha512-XUutShrkHulq1oWJQWldEAL7/R6Cgy3PZV3jroYygOjHdlJpql9rEbdPj/kflE/0lTeHXJDHYoyz7s42FIjmmw==}
     engines: {node: '>=16.20.0'}
     hasBin: true
 
@@ -774,13 +700,14 @@ snapshots:
   '@rsvelte/cli-win32-x64-msvc@0.7.6':
     optional: true
 
-  '@rsvelte/cli@0.7.6':
+  '@rsvelte/cli@0.7.6(tsrs@7.1.0-rc.5)':
     optionalDependencies:
       '@rsvelte/cli-darwin-arm64': 0.7.6
       '@rsvelte/cli-darwin-x64': 0.7.6
       '@rsvelte/cli-linux-arm64-gnu': 0.7.6
       '@rsvelte/cli-linux-x64-gnu': 0.7.6
       '@rsvelte/cli-win32-x64-msvc': 0.7.6
+      tsrs: 7.1.0-rc.5
 
   '@sveltejs/acorn-typescript@1.0.11(acorn@8.17.0)':
     dependencies:
@@ -796,6 +723,30 @@ snapshots:
       vitefu: 1.1.3(vite@8.1.7(@types/node@24.13.3))
 
   '@tsconfig/svelte@5.0.8': {}
+
+  '@tsrs/darwin-arm64@7.1.0-rc.5':
+    optional: true
+
+  '@tsrs/darwin-x64@7.1.0-rc.5':
+    optional: true
+
+  '@tsrs/linux-arm64-gnu@7.1.0-rc.5':
+    optional: true
+
+  '@tsrs/linux-arm64-musl@7.1.0-rc.5':
+    optional: true
+
+  '@tsrs/linux-x64-gnu@7.1.0-rc.5':
+    optional: true
+
+  '@tsrs/linux-x64-musl@7.1.0-rc.5':
+    optional: true
+
+  '@tsrs/win32-arm64@7.1.0-rc.5':
+    optional: true
+
+  '@tsrs/win32-x64@7.1.0-rc.5':
+    optional: true
 
   '@tybys/wasm-util@0.10.3':
     dependencies:
@@ -813,69 +764,6 @@ snapshots:
       '@types/node': 24.13.3
 
   '@types/trusted-types@2.0.7': {}
-
-  '@typescript/typescript-aix-ppc64@7.1.1-rc':
-    optional: true
-
-  '@typescript/typescript-android-arm64@7.1.1-rc':
-    optional: true
-
-  '@typescript/typescript-darwin-arm64@7.1.1-rc':
-    optional: true
-
-  '@typescript/typescript-darwin-x64@7.1.1-rc':
-    optional: true
-
-  '@typescript/typescript-freebsd-arm64@7.1.1-rc':
-    optional: true
-
-  '@typescript/typescript-freebsd-x64@7.1.1-rc':
-    optional: true
-
-  '@typescript/typescript-linux-arm64@7.1.1-rc':
-    optional: true
-
-  '@typescript/typescript-linux-arm@7.1.1-rc':
-    optional: true
-
-  '@typescript/typescript-linux-loong64@7.1.1-rc':
-    optional: true
-
-  '@typescript/typescript-linux-mips64el@7.1.1-rc':
-    optional: true
-
-  '@typescript/typescript-linux-ppc64@7.1.1-rc':
-    optional: true
-
-  '@typescript/typescript-linux-riscv64@7.1.1-rc':
-    optional: true
-
-  '@typescript/typescript-linux-s390x@7.1.1-rc':
-    optional: true
-
-  '@typescript/typescript-linux-x64@7.1.1-rc':
-    optional: true
-
-  '@typescript/typescript-netbsd-arm64@7.1.1-rc':
-    optional: true
-
-  '@typescript/typescript-netbsd-x64@7.1.1-rc':
-    optional: true
-
-  '@typescript/typescript-openbsd-arm64@7.1.1-rc':
-    optional: true
-
-  '@typescript/typescript-openbsd-x64@7.1.1-rc':
-    optional: true
-
-  '@typescript/typescript-sunos-x64@7.1.1-rc':
-    optional: true
-
-  '@typescript/typescript-win32-arm64@7.1.1-rc':
-    optional: true
-
-  '@typescript/typescript-win32-x64@7.1.1-rc':
-    optional: true
 
   acorn@8.17.0: {}
 
@@ -1046,29 +934,16 @@ snapshots:
   tslib@2.8.1:
     optional: true
 
-  typescript@7.1.1-rc:
+  tsrs@7.1.0-rc.5:
     optionalDependencies:
-      '@typescript/typescript-aix-ppc64': 7.1.1-rc
-      '@typescript/typescript-android-arm64': 7.1.1-rc
-      '@typescript/typescript-darwin-arm64': 7.1.1-rc
-      '@typescript/typescript-darwin-x64': 7.1.1-rc
-      '@typescript/typescript-freebsd-arm64': 7.1.1-rc
-      '@typescript/typescript-freebsd-x64': 7.1.1-rc
-      '@typescript/typescript-linux-arm': 7.1.1-rc
-      '@typescript/typescript-linux-arm64': 7.1.1-rc
-      '@typescript/typescript-linux-loong64': 7.1.1-rc
-      '@typescript/typescript-linux-mips64el': 7.1.1-rc
-      '@typescript/typescript-linux-ppc64': 7.1.1-rc
-      '@typescript/typescript-linux-riscv64': 7.1.1-rc
-      '@typescript/typescript-linux-s390x': 7.1.1-rc
-      '@typescript/typescript-linux-x64': 7.1.1-rc
-      '@typescript/typescript-netbsd-arm64': 7.1.1-rc
-      '@typescript/typescript-netbsd-x64': 7.1.1-rc
-      '@typescript/typescript-openbsd-arm64': 7.1.1-rc
-      '@typescript/typescript-openbsd-x64': 7.1.1-rc
-      '@typescript/typescript-sunos-x64': 7.1.1-rc
-      '@typescript/typescript-win32-arm64': 7.1.1-rc
-      '@typescript/typescript-win32-x64': 7.1.1-rc
+      '@tsrs/darwin-arm64': 7.1.0-rc.5
+      '@tsrs/darwin-x64': 7.1.0-rc.5
+      '@tsrs/linux-arm64-gnu': 7.1.0-rc.5
+      '@tsrs/linux-arm64-musl': 7.1.0-rc.5
+      '@tsrs/linux-x64-gnu': 7.1.0-rc.5
+      '@tsrs/linux-x64-musl': 7.1.0-rc.5
+      '@tsrs/win32-arm64': 7.1.0-rc.5
+      '@tsrs/win32-x64': 7.1.0-rc.5
 
   undici-types@7.18.2: {}
 

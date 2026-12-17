@@ -216,7 +216,7 @@ Playwright フォームの下部にある「共有リンクをコピー」ボタ
 
 ## テストと品質
 
-- `aube run check`：`rsvelte typecheck` で Svelte と TypeScript の型を検査（TypeScript 7.1 RC を使用）
+- `aube run check`：`rsvelte typecheck` で Svelte と TypeScript の型を検査（型チェッカーは `tsrs`）
 - `aube run lint`：`rsvelte lint` による静的解析（警告もエラー扱い）
 - `aube run format`：`rsvelte format` でコードを整形（設定は `.oxfmtrc.json`、`aube-lock.yaml` は `.prettierignore` で除外）
 - `aube run format:check`：整形が必要なファイルがあれば失敗
