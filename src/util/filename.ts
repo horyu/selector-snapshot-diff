@@ -20,7 +20,7 @@ export function timestampYmdHms(d = new Date()): string {
 export function sanitizeName(input: string | undefined | null): string {
   const base = (input ?? '')
     .normalize('NFKC')
-    // eslint-disable-next-line no-control-regex
+    // oxlint-disable-next-line no-control-regex
     .replace(/[\x00-\x1F\x7F]/g, '') // control chars
     .replace(/[\\/:*?"<>|]/g, '') // Windows invalid
     .trim()

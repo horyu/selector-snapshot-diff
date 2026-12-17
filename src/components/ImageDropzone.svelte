@@ -1,6 +1,8 @@
 <svelte:options runes />
 
 <script lang="ts">
+  import type { Callback } from './callback';
+
   type SlotDisplay = {
     url: string;
     name: string;
@@ -22,11 +24,11 @@
     left?: SlotDisplay | null;
     right?: SlotDisplay | null;
     ready?: boolean;
-    onDropFiles?: (payload: { files: File[] }) => void;
-    onChooseFiles?: (payload: {
+    onDropFiles?: Callback<{ files: File[] }>;
+    onChooseFiles?: Callback<{
       slot: 'left' | 'right';
       files: File[];
-    }) => void;
+    }>;
     onClearLeft?: () => void;
     onClearRight?: () => void;
     onReset?: () => void;

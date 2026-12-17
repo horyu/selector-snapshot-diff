@@ -1,6 +1,7 @@
 <svelte:options runes />
 
 <script lang="ts">
+  import type { Callback } from './callback';
   import type {
     HistoryEntry,
     PlaywrightFormState,
@@ -34,17 +35,17 @@
     saving?: boolean;
     busyIds?: string[];
     previews?: Record<string, string>;
-    onDeleteEntry?: (entry: HistoryEntry) => void;
-    onLoadImage?: (payload: {
+    onDeleteEntry?: Callback<HistoryEntry>;
+    onLoadImage?: Callback<{
       entry: HistoryEntry;
       slot: 'left' | 'right';
-    }) => void;
-    onApplyPlaywrightForm?: (state: PlaywrightFormState) => void;
+    }>;
+    onApplyPlaywrightForm?: Callback<PlaywrightFormState>;
     onClearAll?: () => void;
-    onPreviewImage?: (payload: {
+    onPreviewImage?: Callback<{
       entry: HistoryEntry;
       blobUrl?: string;
-    }) => void;
+    }>;
   } = $props();
 
   function isEntryBusy(id: string) {

@@ -2,6 +2,9 @@
 
 <script lang="ts">
   import FormField from './FormField.svelte';
+  import type { Callback } from './callback';
+
+  type SlotCallback = Callback<{ slot: 'left' | 'right' }>;
 
   let {
     url = $bindable(''),
@@ -35,10 +38,10 @@
     fetchingRight?: boolean;
     urlInputRef?: HTMLInputElement | null;
     selectorInputRef?: HTMLInputElement | null;
-    onFetch?: (payload: { slot: 'left' | 'right' }) => void;
+    onFetch?: SlotCallback;
     onClear?: () => void;
     onCopyLink?: () => void;
-    onCancel?: (payload: { slot: 'left' | 'right' }) => void;
+    onCancel?: SlotCallback;
   } = $props();
   const argsPlaceholder = `Example: --disable-web-security
       --host-resolver-rules=MAP example.com 127.0.0.1`;
